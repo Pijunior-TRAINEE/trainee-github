@@ -167,7 +167,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. Link do Pull Request aberto no repositório de treino.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/semana-02/modulo-04/`, por meio do próprio **Pull Request**.
+**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-04/`, por meio do próprio **Pull Request**.
 
 **Nome do arquivo:** `docs/nota-m04-<seu-nome>.md`
 

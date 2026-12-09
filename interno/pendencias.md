@@ -12,4 +12,4 @@
 ## Decisões a confirmar
 
 - [ ] Confirmar a URL de publicação no GitHub Pages (`pijunior-trainee.github.io/trainee-github/`) após renomear o repositório.
-- [ ] Estrutura das pastas de entrega em `entregas/` (semana-02).
+- [ ] Estrutura das pastas de entrega em `entregas/` (github-colaboracao).

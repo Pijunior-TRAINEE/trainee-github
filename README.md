@@ -17,12 +17,12 @@ Você **não** deve alterar os arquivos dentro de `docs/` (que contêm o materia
 ```bash
    git clone https://github.com/<seu-usuario>/trainee-github.git
    cd trainee-github
-   git switch -c feat/s02-m01-<seu-nome>
+   git switch -c feat/github-m01-<seu-nome>
 ```
-3. **Crie a estrutura da sua entrega** dentro de `entregas/<seu-nome>/semana-02/`:
+3. **Crie a estrutura da sua entrega** dentro de `entregas/<seu-nome>/github-colaboracao/`:
 
 ```
-entregas/<seu-nome>/semana-02/
+entregas/<seu-nome>/github-colaboracao/
 ├── docs/
 │   └── nota-m01.md            # Nota em Markdown com reflexão e resposta de pesquisa
 ├── src/                       # Código-fonte (mantenha a pasta mesmo em desafios sem código)
@@ -35,8 +35,8 @@ entregas/<seu-nome>/semana-02/
 4. **Commit e Push** seguindo Conventional Commits:
 ```bash
     git add entregas/<seu-nome>/
-    git commit -m "feat(s02-m01): adiciona entrega do módulo 01"
-    git push -u origin feat/s02-m01-<seu-nome>
+    git commit -m "feat(github-m01): adiciona entrega do módulo 01"
+    git push -u origin feat/github-m01-<seu-nome>
 ```
 
 5. **Abra um Pull Request** da sua branch para a `main` do repositório oficial da Pi Júnior preenchendo o template de PR.
@@ -60,7 +60,7 @@ O site abre em `http://127.0.0.1:8000`. Para validar o build exatamente como a C
 ├── .github/                  # Workflows de CI/Pages e template de Pull Request
 ├── docs/                     # Material didático publicado no GitHub Pages (não alterar nas entregas)
 │   ├── index.md
-│   └── semana-02/            # GitHub e Colaboração (módulos 01 a 06)
+│   └── github-colaboracao/   # GitHub e Colaboração (módulos 01 a 06)
 ├── entregas/                 # Diretório exclusivo para as entregas dos trainees via Fork + PR
 │   └── .gitkeep
 ├── interno/                  # Material da equipe (não publicado no site)

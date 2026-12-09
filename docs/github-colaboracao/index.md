@@ -1,4 +1,4 @@
-# Semana 2: GitHub e Colaboração
+# GitHub e Colaboração
 
 Este material foi feito para te dar uma base sólida em colaboração na nuvem sem enrolação. São 5 dias de leitura curta e execução prática (15 a 40 minutos cada) e, no final, um exercício prático simulando o ciclo completo de entrega de um projeto na Pi Júnior.
 

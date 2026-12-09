@@ -168,7 +168,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. Branch publicada no repositório remoto e sincronização concluída.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/semana-02/modulo-02/`, por meio de um **Pull Request**.
+**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-02/`, por meio de um **Pull Request**.
 
 **Nome do arquivo:** `docs/nota-m02-<seu-nome>.md`
 

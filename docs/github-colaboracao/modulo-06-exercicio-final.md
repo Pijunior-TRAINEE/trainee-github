@@ -96,7 +96,7 @@ O ponto de partida está no repositório oficial em `entregas/projeto-modulo-06`
  
 1. **Planejamento (no seu fork):** abra uma **Issue** detalhada propondo a organização do projeto e posicione o cartão no quadro Kanban (*Projects*).
 2. **Base e branch:** atualize a `main` com o `upstream` e crie uma branch vinculada ao número da issue.
-3. **Organização:** copie a pasta `projeto-modulo-06` para `entregas/<seu-nome>/semana-02/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
+3. **Organização:** copie a pasta `projeto-modulo-06` para `entregas/<seu-nome>/github-colaboracao/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
 4. **Segurança:** Rascunhos, anotações pessoais, logs e temporários não podem ser entregues no github.
 5. **Entrega:** rode o verificador, envie a branch para o seu fork e abra um **Pull Request** vinculando o fechamento automático da issue (`Closes #...`), documentando como conferir o resultado e solicitando a revisão do seu parceiro.
 6. **Revisão e fechamento:** ajuste o que o revisor pedir, revise o PR do seu parceiro e, após o merge, sincronize o ambiente local apagando a branch obsoleta.
@@ -144,7 +144,7 @@ Decida por conta própria o que é lixo e o que é projeto. Dica de critério: s
 - O `README.md` deve ser atualizado com a nova estrutura e com os novos comandos.
 - O `.gitignore` deve bloquear `.env`, `*.log` e `__pycache__/`.
 - Faça **pelo menos 3 commits semânticos** em etapas lógicas (por exemplo: estrutura de pastas, correção de caminhos, limpeza e `.gitignore`). Um commit único com tudo não será aceito.
-- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/semana-02/modulo-06/`.
+- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/github-colaboracao/modulo-06/`.
 - Arquivos sensíveis ou de teste local (como o `.env` falso) **não podem** aparecer nos arquivos alterados do Pull Request.
 - Ao final, o comando `git branch` local deve listar apenas a `main`, e a pasta `projeto-organizado` deve estar presente nela após o `git pull`.
 - Tempo sugerido: 45 minutos.
@@ -161,7 +161,7 @@ Abra uma pista por vez, só quando estiver realmente travado.
     Para o segredo, crie um `.env` com um valor falso na raiz do `projeto-organizado` e rode `git check-ignore -v .env`. Se nada for exibido, o arquivo **não** está ignorado. Para a organização, rode o verificador com frequência: ele diz exatamente o que falta.
  
     ```bash
-    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/semana-02/modulo-06/projeto-organizado
+    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github-colaboracao/modulo-06/projeto-organizado
     ```
  
     Antes do `git push`, rode também `git status` e `git diff --staged` para auditar o que será enviado.
@@ -215,7 +215,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. Ciclo completo executado no repositório (Issue fechada, PR integrado e ambiente sincronizado).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/semana-02/modulo-06/`, por meio de um **Pull Request** final.
+**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-06/`, por meio de um **Pull Request** final.
 
 **Nome do arquivo:** `docs/nota-m06-<seu-nome>.md`
 
