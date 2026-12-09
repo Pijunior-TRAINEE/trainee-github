@@ -345,7 +345,7 @@ wheels = [
 ]
 
 [[package]]
-name = "modulo-github"
+name = "trainee-github"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -88,15 +88,15 @@ O resultado deve exibir o seu `user.name` e `user.email` cadastrados na mesma co
 
 ### Contexto
 
-Você acabou de ser alocado na equipe de desenvolvimento da Pi Júnior e precisa configurar seu ambiente local para começar a trabalhar nos entregáveis do trainee. O repositório oficial desta trilha (`Pijunior-TRAINEE/modulo-github`) já está hospedado na organização da empresa no GitHub, e você precisa trazê-lo para a sua máquina para inspecionar sua estrutura e histórico.
+Você acabou de ser alocado na equipe de desenvolvimento da Pi Júnior e precisa configurar seu ambiente local para começar a trabalhar nos entregáveis do trainee. O repositório oficial desta trilha (`Pijunior-TRAINEE/trainee-github`) já está hospedado na organização da empresa no GitHub, e você precisa trazê-lo para a sua máquina para inspecionar sua estrutura e histórico.
 
 ### Enunciado
 
-Obtenha uma cópia local do próprio repositório deste módulo (`Pijunior-TRAINEE/modulo-github`) diretamente para o seu computador. Verifique se a conexão com o servidor remoto está devidamente apontada para a URL oficial da organização sob o apelido `origin` e confirme que o histórico de commits anteriores veio junto com o download. Por fim, explore o diretório baixado para identificar os arquivos atuais e as branches existentes no projeto.
+Obtenha uma cópia local do próprio repositório deste módulo (`Pijunior-TRAINEE/trainee-github`) diretamente para o seu computador. Verifique se a conexão com o servidor remoto está devidamente apontada para a URL oficial da organização sob o apelido `origin` e confirme que o histórico de commits anteriores veio junto com o download. Por fim, explore o diretório baixado para identificar os arquivos atuais e as branches existentes no projeto.
 
 ### Requisitos e restrições
 
-- O repositório alvo da clonagem deve ser obrigatoriamente o `Pijunior-TRAINEE/modulo-github`.
+- O repositório alvo da clonagem deve ser obrigatoriamente o `Pijunior-TRAINEE/trainee-github`.
 - O diretório clonado não deve ser criado dentro de outro repositório Git já existente no seu computador.
 - É obrigatório utilizar o terminal para realizar a clonagem e as inspeções (não baixe o arquivo `.zip` pelo navegador).
 - Tempo sugerido: 20 minutos.
@@ -107,11 +107,11 @@ Abra uma pista por vez, só quando estiver realmente travado.
 
 ??? tip "Pista 1: por onde começar"
 
-    Navegue pelo terminal até a pasta onde você costuma guardar seus projetos antes de executar o comando de download, pois ele criará uma nova subpasta chamada `modulo-github` automaticamente.
+    Navegue pelo terminal até a pasta onde você costuma guardar seus projetos antes de executar o comando de download, pois ele criará uma nova subpasta chamada `trainee-github` automaticamente.
 
 ??? tip "Pista 2: uma ferramenta ou conceito útil"
 
-    Na página principal do repositório `Pijunior-TRAINEE/modulo-github` no navegador, clique no botão verde `<> Code` para copiar a URL exata de clonagem (HTTPS ou SSH).
+    Na página principal do repositório `Pijunior-TRAINEE/trainee-github` no navegador, clique no botão verde `<> Code` para copiar a URL exata de clonagem (HTTPS ou SSH).
 
 ??? tip "Pista 3: um ponto de atenção"
 
@@ -121,8 +121,8 @@ Abra uma pista por vez, só quando estiver realmente travado.
 
 O desafio está concluído quando:
 
-- [ ] A pasta `modulo-github` existe no seu computador e contém a pasta oculta `.git`.
-- [ ] O comando `git remote -v` retorna duas linhas (fetch e push) apontando para `Pijunior-TRAINEE/modulo-github` sob o nome `origin`.
+- [ ] A pasta `trainee-github` existe no seu computador e contém a pasta oculta `.git`.
+- [ ] O comando `git remote -v` retorna duas linhas (fetch e push) apontando para `Pijunior-TRAINEE/trainee-github` sob o nome `origin`.
 - [ ] O comando `git log --oneline` exibe o histórico de commits do repositório desde a sua criação.
 
 ---
@@ -157,7 +157,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. Evidência da clonagem e inspeção (prints ou saída do terminal documentados).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/semana-01/modulo-01/`, por meio de um **Pull Request** (ou commit na branch de entrega combinada).
+**Onde entregar:** na pasta `entregas/<seu-nome>/semana-02/modulo-01/`, por meio de um **Pull Request** (ou commit na branch de entrega combinada).
 
 **Nome do arquivo:** `docs/nota-m01-<seu-nome>.md`
 

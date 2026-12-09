@@ -24,4 +24,4 @@ Ao travar, percorra a escada na ordem e registre suas dúvidas:
 
 ### Por onde começar
 
-- **Semana 2: GitHub e Colaboração**
+- [Semana 2: GitHub e Colaboração](semana-02/index.md)

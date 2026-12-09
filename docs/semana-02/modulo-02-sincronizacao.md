@@ -59,7 +59,7 @@ Em equipes de **chatbots** ou **agentes de IA**, vários desenvolvedores enviam 
 
 ### Preparação do ambiente
 
-Abra o terminal dentro do repositório clonado no Módulo 1 (`modulo-github`). Certifique-se de que não possui alterações pendentes sem commit antes de testar comandos de sincronização. Consulte a [documentação oficial sobre sincronização no GitHub](https://docs.github.com/pt/get-started/using-git/getting-changes-from-a-remote-repository).
+Abra o terminal dentro do repositório clonado no Módulo 1 (`trainee-github`). Certifique-se de que não possui alterações pendentes sem commit antes de testar comandos de sincronização. Consulte a [documentação oficial sobre sincronização no GitHub](https://docs.github.com/pt/get-started/using-git/getting-changes-from-a-remote-repository).
 
 Para conferir o estado atual das suas branches locais e remotas, execute:
 
@@ -168,7 +168,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. Branch publicada no repositório remoto e sincronização concluída.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/semana-01/modulo-02/`, por meio de um **Pull Request**.
+**Onde entregar:** na pasta `entregas/<seu-nome>/semana-02/modulo-02/`, por meio de um **Pull Request**.
 
 **Nome do arquivo:** `docs/nota-m02-<seu-nome>.md`
 

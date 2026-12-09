@@ -81,7 +81,7 @@ Para conferir que você tem permissão para criar tarefas, clique na aba **Issue
 
 ### Contexto
 
-Ao revisar a página inicial do repositório deste módulo (`Pijunior-TRAINEE/modulo-github`), a liderança técnica percebeu que o arquivo `README.md` ainda está com a descrição genérica do template e precisa de uma seção listando os membros da turma atual de trainees.
+Ao revisar a página inicial do repositório deste módulo (`Pijunior-TRAINEE/trainee-github`), a liderança técnica percebeu que o arquivo `README.md` ainda está com a descrição genérica do template e precisa de uma seção listando os membros da turma atual de trainees.
 
 ### Enunciado
 

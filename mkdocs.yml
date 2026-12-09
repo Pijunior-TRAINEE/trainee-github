@@ -1,37 +1,41 @@
 site_name: Trainee GitHub - Pi Júnior
 site_description: Trainee de GitHub e Colaboração da diretoria de Projetos da Pi Júnior UFMG
-docs_dir: docs
+site_author: Pi Júnior
+
+# URL canônica de produção (ajuste quando houver deploy)
+site_url: ""
+
+repo_name: trainee-github
+repo_url: https://github.com/Pijunior-TRAINEE/trainee-github.git
+
 theme:
   name: material
   language: pt-BR
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Mudar para o modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para o modo claro
   features:
+    - navigation.tabs
     - navigation.sections
+    - navigation.indexes
     - navigation.top
+    - navigation.instant
+    - toc.follow
+    - search.suggest
+    - search.highlight
     - content.code.copy
-markdown_extensions:
-  - admonition
-  - attr_list
-  - md_in_html
-  - tables
-  - toc:
-      permalink: true
-  - pymdownx.details
-  - pymdownx.superfences
-  - pymdownx.tasklist:
-      custom_checkbox: true
-nav:
-  - Início: index.md
-  - Semana 2 - GitHub e Colaboração:
-      - Visão Geral: semana-01/index.md
-      - "Repositórios Remotos, Origin e Clonagem": semana-01/modulo-01-fundamentos.md
-      - "Sincronização: Push, Fetch e Pull": semana-01/modulo-02-sincronizacao.md
-      - "Gestão de Tarefas: Issues e Quadros Kanban (Projects)": semana-01/modulo-03-gestao-de-tarefas.md
-      - "Pull Requests e Integração de Código": semana-01/modulo-04-pull-requests.md
-      - "Code Review e Documentação (README.md)": semana-01/modulo-05-code-review-documentacao.md
-      - "Exercício Final: O Ciclo Colaborativo Completo": semana-01/modulo-06-exercicio-final.md
-
-copyright: >
-  Equipe de Projetos — Pi Júnior UFMG
 
 extra:
   generator: false
@@ -48,3 +52,43 @@ extra:
     - icon: fontawesome/solid/envelope
       link: mailto:projetos@pijunior.com.br
       name: E-mail de contato
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search
+
+docs_dir: docs
+
+nav:
+  - Início: index.md
+  - Semana 2 - GitHub e Colaboração:
+      - Visão geral: semana-02/index.md
+      - "Repositórios Remotos, Origin e Clonagem": semana-02/modulo-01-fundamentos.md
+      - "Sincronização: Push, Fetch e Pull": semana-02/modulo-02-sincronizacao.md
+      - "Gestão de Tarefas: Issues e Quadros Kanban (Projects)": semana-02/modulo-03-gestao-de-tarefas.md
+      - "Pull Requests e Integração de Código": semana-02/modulo-04-pull-requests.md
+      - "Code Review e Documentação (README.md)": semana-02/modulo-05-code-review-documentacao.md
+      - "Exercício Final: O Ciclo Colaborativo Completo": semana-02/modulo-06-exercicio-final.md
+
+copyright: >
+  Equipe de Projetos — Pi Júnior UFMG

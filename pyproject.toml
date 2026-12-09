@@ -1,7 +1,7 @@
 [project]
-name = "modulo-github"
+name = "trainee-github"
 version = "0.1.0"
-description = "Add your description here"
+description = "Material didático e repositório de entregas do Programa de Trainee — Projetos Pi Júnior UFMG"
 authors = [
     { name = "Danilo Rocha", email = "alvarenga.danilorocha@gmail.com" }
 ]
