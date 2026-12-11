@@ -1,6 +1,6 @@
 ---
 titulo: "Módulo 2: Sincronização: Push, Fetch e Pull"
-trilha: "web scraping"
+trilha: "github"
 nivel: "iniciante"
 tempo_estimado: "30 minutos"
 pre_requisitos: "Módulo 1 (Repositórios Remotos)"
@@ -70,6 +70,11 @@ git branch -a
 
 O resultado listará as suas branches locais (em branco/verde) e as referências remotas em vermelho começando com `remotes/origin/...`.
 
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 4.1 (comandos de sincronização remota). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+
 ### Referências curadas
 
 | Recurso | Tipo | Idioma | Tempo | O que aproveitar |
@@ -100,7 +105,7 @@ A partir da `main` atualizada, crie uma branch de trabalho isolada, adicione uma
 * Não faça commits diretamente na `main`; utilize uma branch dedicada (ex: `feature/sync-seu-nome`).
 * Ao enviar a branch pela primeira vez, configure o upstream para que envios futuros exijam apenas `git push`.
 * Demonstre o uso do `git fetch` para inspecionar a mudança feita na web antes de integrá-la com `git pull`.
-* Tempo sugerido: 20 minutos.
+* Tempo sugerido para o desafio: 20 minutos.
 
 ### Pistas
 
@@ -165,30 +170,41 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. Branch publicada no repositório remoto e sincronização concluída.
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-02/`, por meio de um **Pull Request**.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-02/`, por meio de um **Pull Request** para a `main` do repositório oficial.
 
-**Nome do arquivo:** `docs/nota-m02-<seu-nome>.md`
+- **Branch:** `feat/github-m02-<seu-nome>`
+- **Título do PR e dos commits:** `feat(github-m02): descrição curta`
+- **Nome da nota:** `docs/nota-m02.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
+
+!!! info "Onde a prática acontece"
+    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
+
+    - `branches.txt`: saída de `git branch -a` depois do `fetch`
+    - `sincronizacao.txt`: saídas de `git fetch` e `git pull` do seu exercício
 
 ```text
-.
+entregas/<seu-nome>/github/modulo-02/
 ├── docs/
-│   └── nota-m02-<seu-nome>.md
-├── src/
-│   └── .gitkeep
+│   └── nota-m02.md
 ├── entregaveis/
-│   └── .gitkeep
-└── README.md
-
+│   └── (evidências listadas acima)
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
+
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
+````markdown
 # Módulo 2 (GitHub): nota de [Seu Nome]
 
 ## Contexto
@@ -211,8 +227,11 @@ Passos sequenciais para publicar uma branch e sincronizar alterações remotas.
 
 ## Dúvidas que ficaram
 O que ainda não está claro para mim sobre sincronização com a nuvem.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
 
 ---
 

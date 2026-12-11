@@ -1,6 +1,6 @@
 ---
 titulo: "Módulo 6: Desafio Final - O Ciclo Colaborativo Completo no GitHub"
-trilha: "web scraping"
+trilha: "github"
 nivel: "avançado"
 tempo_estimado: "45 minutos"
 pre_requisitos: "Módulos 1 ao 5 (GitHub) e Trilha de Git"
@@ -70,6 +70,11 @@ git switch main && git status
 
 O resultado deve confirmar que você está na branch `main` e exibir *"nothing to commit, working tree clean"*.
 
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 5, guia prático "Do Clone ao Pull Request". O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+
 ### Referências curadas
 
 | Recurso | Tipo | Idioma | Tempo | O que aproveitar |
@@ -88,15 +93,15 @@ O resultado deve confirmar que você está na branch `main` e exibir *"nothing t
  
 ### Contexto
  
-Você recebeu de um colega o `projeto-modulo-06`, um programa em Python que lê as notas de uma turma, calcula a média de cada aluno e diz quem foi aprovado (média maior ou igual a 7). Ele funciona, mas está todo misturado na mesma pasta: código, teste, dados, rascunho, anotações pessoais e log. Sua missão é entregar esse projeto **organizado e funcionando**, passando por todo o ciclo colaborativo, da demanda no quadro da equipe até a integração na `main` do seu fork.
+Você recebeu de um colega o `projeto-bagunca`, um programa em Python que lê as notas de uma turma, calcula a média de cada aluno e diz quem foi aprovado (média maior ou igual a 7). Ele funciona, mas está todo misturado na mesma pasta: código, teste, dados, rascunho, anotações pessoais e log. Sua missão é entregar esse projeto **organizado e funcionando**, passando por todo o ciclo colaborativo, da demanda no quadro da equipe até a integração na `main` do seu fork.
  
-O ponto de partida está no repositório oficial em `entregas/projeto-modulo-06`.
+O ponto de partida está em `desafios/modulo-06/projeto-bagunca/`, na raiz do repositório.
 
 ### Enunciado
  
 1. **Planejamento (no seu fork):** abra uma **Issue** detalhada propondo a organização do projeto e posicione o cartão no quadro Kanban (*Projects*).
 2. **Base e branch:** atualize a `main` com o `upstream` e crie uma branch vinculada ao número da issue.
-3. **Organização:** copie a pasta `projeto-modulo-06` para `entregas/<seu-nome>/github-colaboracao/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
+3. **Organização:** copie a pasta `desafios/modulo-06/projeto-bagunca` para `entregas/<seu-nome>/github/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
 4. **Segurança:** Rascunhos, anotações pessoais, logs e temporários não podem ser entregues no github.
 5. **Entrega:** rode o verificador, envie a branch para o seu fork e abra um **Pull Request** vinculando o fechamento automático da issue (`Closes #...`), documentando como conferir o resultado e solicitando a revisão do seu parceiro.
 6. **Revisão e fechamento:** ajuste o que o revisor pedir, revise o PR do seu parceiro e, após o merge, sincronize o ambiente local apagando a branch obsoleta.
@@ -144,10 +149,10 @@ Decida por conta própria o que é lixo e o que é projeto. Dica de critério: s
 - O `README.md` deve ser atualizado com a nova estrutura e com os novos comandos.
 - O `.gitignore` deve bloquear `.env`, `*.log` e `__pycache__/`.
 - Faça **pelo menos 3 commits semânticos** em etapas lógicas (por exemplo: estrutura de pastas, correção de caminhos, limpeza e `.gitignore`). Um commit único com tudo não será aceito.
-- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/github-colaboracao/modulo-06/`.
+- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/github/modulo-06/`.
 - Arquivos sensíveis ou de teste local (como o `.env` falso) **não podem** aparecer nos arquivos alterados do Pull Request.
 - Ao final, o comando `git branch` local deve listar apenas a `main`, e a pasta `projeto-organizado` deve estar presente nela após o `git pull`.
-- Tempo sugerido: 45 minutos.
+- Tempo sugerido para o desafio: 45 minutos.
 ### Pistas
  
 Abra uma pista por vez, só quando estiver realmente travado.
@@ -161,7 +166,7 @@ Abra uma pista por vez, só quando estiver realmente travado.
     Para o segredo, crie um `.env` com um valor falso na raiz do `projeto-organizado` e rode `git check-ignore -v .env`. Se nada for exibido, o arquivo **não** está ignorado. Para a organização, rode o verificador com frequência: ele diz exatamente o que falta.
  
     ```bash
-    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github-colaboracao/modulo-06/projeto-organizado
+    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github/modulo-06/projeto-organizado
     ```
  
     Antes do `git push`, rode também `git status` e `git diff --staged` para auditar o que será enviado.
@@ -212,31 +217,43 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. Ciclo completo executado no repositório (Issue fechada, PR integrado e ambiente sincronizado).
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-06/`, por meio de um **Pull Request** final.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-06/`, por meio de um **Pull Request** para a `main` do repositório oficial.
 
-**Nome do arquivo:** `docs/nota-m06-<seu-nome>.md`
+- **Branch:** `feat/github-m06-<seu-nome>`
+- **Título do PR e dos commits:** `feat(github-m06): descrição curta`
+- **Nome da nota:** `docs/nota-m06.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
+
+!!! info "Onde a prática acontece"
+    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
+
+    - `links.md`: links da Issue, do seu PR e da revisão do PR do parceiro (todos no fork)
+    - `verificador.txt`: saída do verificador (`RESULTADO: projeto organizado corretamente.`)
+    - `projeto-organizado/`: o projeto final, nesta pasta
 
 ```text
-.
+entregas/<seu-nome>/github/modulo-06/
 ├── docs/
-│   └── nota-m06-<seu-nome>.md
-├── src/
-│   └── utilitario.py
+│   └── nota-m06.md
 ├── entregaveis/
-│   └── .gitkeep
-├── .gitignore
-└── README.md
-
+│   ├── (evidências listadas acima)
+│   └── projeto-organizado/
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
+
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
+````markdown
 # Módulo 6 (GitHub - Desafio Final): nota de [Seu Nome]
 
 ## Contexto
@@ -259,8 +276,11 @@ Passo a passo resumido do ciclo colaborativo completo para que outro trainee con
 
 ## Dúvidas que ficaram
 O que ainda gostaria de aprofundar antes de iniciar os projetos reais nas trilhas técnicas.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
 
 ---
 

@@ -1,0 +1,3 @@
+lembretes (não é para ir para o repositório!)
+- perguntar pro líder sobre o horário da reunião de quinta
+- estudar git rebase no fim de semana

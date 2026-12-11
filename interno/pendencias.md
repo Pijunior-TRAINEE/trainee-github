@@ -12,4 +12,6 @@
 ## Decisões a confirmar
 
 - [ ] Confirmar a URL de publicação no GitHub Pages (`pijunior-trainee.github.io/trainee-github/`) após renomear o repositório.
-- [ ] Estrutura das pastas de entrega em `entregas/` (github-colaboracao).
+- [ ] O repositório oficial `Pijunior-TRAINEE/trainee-github` é público? (o fork-first do módulo 1 exige que seja, ou que cada trainee entre na organização).
+- [ ] Praticar Issues/Projects/PR no **fork** exige habilitar *Issues* e *Projects* nele (documentado no módulo 3); confirmar que a equipe aceita esse fluxo.
+- [ ] Módulo 5 depende de um parceiro: definir como as duplas são formadas.

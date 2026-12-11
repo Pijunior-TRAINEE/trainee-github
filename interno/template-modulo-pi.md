@@ -1,6 +1,6 @@
 ---
 titulo: "[PREENCHER: nome do módulo]"
-trilha: "[PREENCHER: web scraping | dashboards | chatbots | agentes de IA]"
+trilha: "[PREENCHER: slug da trilha, igual ao sufixo do repositório (ex.: git, github, kanban, python, dados)]"
 nivel: "[PREENCHER: iniciante | intermediário | avançado]"
 tempo_estimado: "[PREENCHER: ]"
 pre_requisitos: "[PREENCHER: módulos ou conhecimentos anteriores, ou 'nenhum']"
@@ -10,6 +10,8 @@ atualizado_em: "[PREENCHER: Dia/Mês/Ano]"
 ---
 
 # [PREENCHER: Nome do módulo]
+
+!!! note "Diretrizes para o autor (remover antes de publicar)"
     Ordem obrigatória das seções:
 
     1. Mapa do conceito
@@ -39,7 +41,7 @@ Ao final do módulo, o trainee será capaz de:
 
 ### Por que importa na Pi Júnior
 
-[PREENCHER: onde esse conceito aparece nos projetos reais. Cite ao menos uma trilha (web scraping, dashboards, chatbots ou agentes de IA)]
+[PREENCHER: onde esse conceito aparece nos projetos reais. Cite ao menos um serviço da carta de serviços (dashboards, web scraping, chatbots ou agentes de IA)]
 
 ### Como se conecta com o resto
 
@@ -53,7 +55,7 @@ Ao final do módulo, o trainee será capaz de:
 | [PREENCHER] | [PREENCHER] |
 | [PREENCHER] | [PREENCHER] |
 
-Diretrizes:
+!!! note "Diretrizes para o autor (remover antes de publicar)"
     - No máximo **uma página**. Sem comandos nem código passo a passo.
     - A pergunta que a seção responde é "para que serve?", nunca "como faço?".
     - Um diagrama ou mapa mental simples vale mais que três parágrafos (opcional).
@@ -79,6 +81,11 @@ Diretrizes:
 
 [PREENCHER: um comando ou ação de verificação e o resultado esperado.]
 
+### Material de apoio na Pi lib
+
+!!! info "Conteúdo de base fica na Pi lib"
+    [PREENCHER: se o conceito já tem página na [Pi lib](https://pijunior-ufmg.github.io/pi-lib/), aponte-a aqui com link para a página e, se couber, para a seção exata. **Não duplique o conteúdo no módulo.** Se não existir página, registre em `interno/pendencias.md` a proposta de nova página na Pi lib. Remova este bloco se não se aplicar.]
+
 ### Referências curadas
 
 | Recurso | Tipo | Idioma | Tempo | O que aproveitar |
@@ -92,11 +99,12 @@ Diretrizes:
 - [ ] Meu ambiente está funcionando (verificação acima).
 - [ ] Sei onde consultar a documentação oficial quando travar.
 
-- **Mínimo não é completo.** Se o trainee conseguir resolver o desafio apenas com esta seção, o desafio está fácil demais; se não conseguir nem começar, o mínimo está curto demais.
-- **Curadoria:** no máximo **5 referências**; pelo menos uma deve ser documentação oficial e pelo menos uma deve ser prática (tutorial ou exercício).
-- Para cada referência, diga **o que ler** (capítulo, página, minuto do vídeo), não só o link.
-- Indique o idioma. Quando houver boa opção em português, prefira-a; quando só houver em inglês, avise.
-- Confira que os links funcionam e registre a data da última verificação no rodapé do módulo.
+!!! note "Diretrizes para o autor (remover antes de publicar)"
+    - **Mínimo não é completo.** Se o trainee conseguir resolver o desafio apenas com esta seção, o desafio está fácil demais; se não conseguir nem começar, o mínimo está curto demais.
+    - **Curadoria:** no máximo **5 referências** (a página da Pi lib conta como uma); pelo menos uma deve ser documentação oficial e pelo menos uma deve ser prática (tutorial ou exercício).
+    - Para cada referência, diga **o que ler** (capítulo, página, minuto do vídeo), não só o link.
+    - Indique o idioma. Quando houver boa opção em português, prefira-a; quando só houver em inglês, avise.
+    - Confira que os links funcionam e registre a data da última verificação no rodapé do módulo.
 
 ---
 
@@ -123,14 +131,14 @@ Diretrizes:
 
 Abra uma pista por vez, só quando estiver realmente travado.
 
-"Pista 1: por onde começar"
-[PREENCHER: aponta uma **direção** (um conceito ou uma pergunta a se fazer). Não cita comandos.]
+??? tip "Pista 1: por onde começar"
+    [PREENCHER: aponta uma **direção** (um conceito ou uma pergunta a se fazer). Não cita comandos.]
 
-"Pista 2: uma ferramenta ou conceito útil"
-[PREENCHER: nomeia a ferramenta ou o conceito, sem mostrar como usar.]
+??? tip "Pista 2: uma ferramenta ou conceito útil"
+    [PREENCHER: nomeia a ferramenta ou o conceito, sem mostrar como usar.]
 
-"Pista 3: um ponto de atenção"
-[PREENCHER: alerta sobre um erro comum ou um caso especial a considerar.]
+??? tip "Pista 3: um ponto de atenção"
+    [PREENCHER: alerta sobre um erro comum ou um caso especial a considerar.]
 
 ### Critérios de pronto
 
@@ -138,9 +146,11 @@ O desafio está concluído quando:
 
 - [ ] [PREENCHER]
 - [ ] [PREENCHER]
-- [ ] O trabalho está em uma branch, com commits seguindo a convenção do time.
-- [PREENCHER: extensão para quem terminar cedo]
+- [ ] O trabalho está em uma branch, com commits seguindo a convenção do time (Conventional Commits).
 
+**Para ir além (opcional):** [PREENCHER: extensão para quem terminar cedo]
+
+!!! note "Diretrizes para o autor (remover antes de publicar)"
     - **O enunciado diz o quê, nunca o como.** Teste: se o trainee puder resolver copiando e colando comandos do enunciado, reescreva.
     - **Pista boa aponta onde olhar, não o que digitar.** Organize as pistas em camadas, da mais vaga para a mais concreta.
     - O desafio deve ser resolvido com o conteúdo da seção 2 **mais pesquisa**.
@@ -179,11 +189,13 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 2. as fontes consultadas (com link);
 3. se possível, como você testou a resposta na prática.
 
-Diretrizes: Uma boa pergunta de pesquisa:
+!!! note "Diretrizes para o autor (remover antes de publicar)"
+    Uma boa pergunta de pesquisa:
+
     - Não é respondida por uma única busca nem está no texto da seção 2.
     - Tem resposta defensável: pode haver mais de uma abordagem, e o trainee deve justificar a escolha.
     - Está ligada ao desafio, para que a descoberta tenha uso imediato.
-    - O autor sabe responder e tem a resposta anotada (fora do módulo) para orientar a revisão.
+    - O autor sabe responder e tem a resposta anotada em `interno/respostas-pesquisa.md` (arquivo local, **nunca** commitado).
 
     | Pergunta fraca | Pergunta forte |
     |----------------|----------------|
@@ -202,31 +214,33 @@ Diretrizes: Uma boa pergunta de pesquisa:
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** [PREENCHER: pasta/repositório combinado com a liderança], por meio de um **Pull Request** com título no padrão `tipo: descrição`.
+**Onde entregar:** no **seu fork** deste repositório, em `entregas/<seu-nome>/<trilha>/modulo-0X/`, por meio de um **Pull Request** para a `main`.
 
-**Nome do arquivo:** `docs/nota-<seu-nome>.md`
+- **Branch:** `feat/<trilha>-m0X-<seu-nome>`
+- **Título do PR e dos commits:** `feat(<trilha>-m0X): descrição curta`
+- **Nome da nota:** `docs/nota-m0X.md`
 
-### Estrutura de arquivos sugerida
+(`<trilha>` é o sufixo do repositório, ex.: `kanban`; `<seu-nome>` é `nome-sobrenome` em minúsculas e sem acentos.)
 
-O seu entregável deve seguir a organização de diretórios do repositório/branch:
+### Estrutura de arquivos
 
 ```text
-.
-├── docs/                      # Documentação extra, diagramas, esquemas ou notas
-│   └── nota-<seu-nome>.md     # Nota em Markdown com a reflexão e respostas
-├── src/                       # Código-fonte (desafios com código)
-│   ├── main.py                # Script/Entrypoint principal
-│   └── requirements.txt       # Dependências do projeto (se houver)
-├── entregaveis/               # Artefatos textuais, relatórios, PDFs ou exports
+entregas/<seu-nome>/<trilha>/modulo-0X/
+├── docs/
+│   └── nota-m0X.md            # Nota em Markdown com a reflexão e respostas
+├── src/                       # Código-fonte ou notebooks (só se o desafio tiver código)
+├── entregaveis/               # Artefatos, relatórios, prints ou exports
 │   └── .gitkeep
-└── README.md                  # Apresentação do projeto/desafio e como executar
+├── pyproject.toml             # Dependências gerenciadas com uv (só se houver código Python)
+└── README.md                  # Como reproduzir a entrega
 ```
 
 Observações:
 
-- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
-- O `.gitkeep` é um arquivo vazio que serve só para o Git versionar a pasta `entregaveis/` mesmo sem conteúdo (o Git não versiona pastas vazias). Quando a pasta tiver arquivos de verdade, ele pode ser apagado.
-- Desafios sem código mantêm a pasta `src/` na estrutura, para que todos os módulos tenham a mesma organização.
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir (ex.: `uv sync` e `uv run src/main.py` a partir da pasta do módulo).
+- O `.gitkeep` é um arquivo vazio que serve só para o Git versionar a pasta `entregaveis/` mesmo sem conteúdo. Quando a pasta tiver arquivos de verdade, ele pode ser apagado.
+- Desafios sem código **não** criam `src/` nem `pyproject.toml`.
+- **Nunca crie um `.git` dentro da sua pasta de entrega** (isso gera um submódulo quebrado no PR). Se o desafio exigir um repositório próprio, entregue o histórico como texto (ex.: saída de `git log --graph --oneline --all` na nota) ou publique o repositório à parte e coloque o link na nota.
 - Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
@@ -276,7 +290,7 @@ O que ainda não está claro para mim.
 | **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, organizada e com erros e aprendizados |
 | **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda após tentar e registrar o que tentou | Resolveu sozinho e ajudou outros |
 
-Diretrizes:
+!!! note "Diretrizes para o avaliador (remover antes de publicar)"
     - O **feedback** do revisor deve usar perguntas e sugestões, no mesmo espírito do code review (apontar o trecho, explicar o motivo, propor um caminho).
     - Dúvida registrada na nota é sinal de maturidade, não de fraqueza: não desconte nota por isso.
     - Guarde as notas aprovadas como **material de consulta** para as próximas turmas (com autorização do autor).
@@ -287,7 +301,9 @@ Diretrizes:
 
 Antes de publicar, confirme:
 
-- [ ] Todos os `[PREENCHER: ...]` foram substituídos e os blocos de "Diretrizes" removidos.
+- [ ] Todos os `[PREENCHER: ...]` foram substituídos e os blocos "Diretrizes para o autor" removidos.
+- [ ] O que já existe na [Pi lib](https://pijunior-ufmg.github.io/pi-lib/) está **referenciado**, e não reescrito.
+- [ ] O frontmatter segue o padrão (`trilha` = sufixo do repositório) e `autor`/`revisor` estão preenchidos.
 - [ ] O **mapa do conceito** cabe em uma página e não contém passo a passo.
 - [ ] O **mínimo para começar** tem no máximo 5 referências, com trecho indicado, idioma e links testados.
 - [ ] O **desafio** foi resolvido pelo autor e outra pessoa o revisou; as pistas não entregam a solução.

@@ -1,6 +1,6 @@
 ---
 titulo: "Módulo 1: Repositórios Remotos, Origin e Clonagem"
-trilha: "git hub"
+trilha: "github"
 nivel: "iniciante"
 tempo_estimado: "25 minutos"
 pre_requisitos: "Trilha de Git (Módulos 1 ao 6)"
@@ -69,6 +69,11 @@ git config --list
 
 O resultado deve exibir o seu `user.name` e `user.email` cadastrados na mesma conta do GitHub.
 
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seções 3.1 e 3.2 (autenticação, clone e remotos). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+
 ### Referências curadas
 
 | Recurso | Tipo | Idioma | Tempo | O que aproveitar |
@@ -88,18 +93,18 @@ O resultado deve exibir o seu `user.name` e `user.email` cadastrados na mesma co
 
 ### Contexto
 
-Você acabou de ser alocado na equipe de desenvolvimento da Pi Júnior e precisa configurar seu ambiente local para começar a trabalhar nos entregáveis do trainee. O repositório oficial desta trilha (`Pijunior-TRAINEE/trainee-github`) já está hospedado na organização da empresa no GitHub, e você precisa trazê-lo para a sua máquina para inspecionar sua estrutura e histórico.
+Você acabou de ser alocado na equipe de desenvolvimento da Pi Júnior e precisa configurar seu ambiente local para começar a trabalhar nos entregáveis do trainee. O repositório oficial desta trilha (`Pijunior-TRAINEE/trainee-github`) está na organização da empresa no GitHub. Como você ainda não tem permissão de escrita nele, o trabalho acontece em uma cópia sua, o **fork**, que você traz para a sua máquina.
 
 ### Enunciado
 
-Obtenha uma cópia local do próprio repositório deste módulo (`Pijunior-TRAINEE/trainee-github`) diretamente para o seu computador. Verifique se a conexão com o servidor remoto está devidamente apontada para a URL oficial da organização sob o apelido `origin` e confirme que o histórico de commits anteriores veio junto com o download. Por fim, explore o diretório baixado para identificar os arquivos atuais e as branches existentes no projeto.
+Crie um **fork** do repositório deste módulo (`Pijunior-TRAINEE/trainee-github`) na sua conta e obtenha uma cópia local **do seu fork** no seu computador. Verifique se o remoto `origin` aponta para o seu fork, adicione o repositório oficial como `upstream` e confirme que o histórico de commits anteriores veio junto com o download. Por fim, explore o diretório baixado para identificar os arquivos atuais e as branches existentes no projeto.
 
 ### Requisitos e restrições
 
-- O repositório alvo da clonagem deve ser obrigatoriamente o `Pijunior-TRAINEE/trainee-github`.
+- O repositório clonado deve ser o **seu fork** de `Pijunior-TRAINEE/trainee-github`, e o repositório oficial deve estar configurado como `upstream`.
 - O diretório clonado não deve ser criado dentro de outro repositório Git já existente no seu computador.
 - É obrigatório utilizar o terminal para realizar a clonagem e as inspeções (não baixe o arquivo `.zip` pelo navegador).
-- Tempo sugerido: 20 minutos.
+- Tempo sugerido para o desafio: 20 minutos.
 
 ### Pistas
 
@@ -111,18 +116,18 @@ Abra uma pista por vez, só quando estiver realmente travado.
 
 ??? tip "Pista 2: uma ferramenta ou conceito útil"
 
-    Na página principal do repositório `Pijunior-TRAINEE/trainee-github` no navegador, clique no botão verde `<> Code` para copiar a URL exata de clonagem (HTTPS ou SSH).
+    Na página principal do repositório oficial, use o botão **Fork**. Depois, na página do **seu fork**, clique no botão verde `<> Code` para copiar a URL de clonagem (HTTPS ou SSH). O `upstream` é adicionado com `git remote add`.
 
 ??? tip "Pista 3: um ponto de atenção"
 
-    Como este é um repositório privado da organização, certifique-se de que sua conta do GitHub já foi adicionada como colaboradora e que seu terminal está devidamente autenticado, caso contrário o comando retornará erro de acesso negado.
+    Se o comando retornar erro de acesso negado, confira se o seu terminal está autenticado. Se não conseguir criar o fork, confirme com a liderança se o repositório oficial exige que sua conta seja adicionada à organização.
 
 ### Critérios de pronto
 
 O desafio está concluído quando:
 
 - [ ] A pasta `trainee-github` existe no seu computador e contém a pasta oculta `.git`.
-- [ ] O comando `git remote -v` retorna duas linhas (fetch e push) apontando para `Pijunior-TRAINEE/trainee-github` sob o nome `origin`.
+- [ ] O comando `git remote -v` mostra `origin` apontando para o **seu fork** e `upstream` apontando para `Pijunior-TRAINEE/trainee-github` (fetch e push em cada um).
 - [ ] O comando `git log --oneline` exibe o histórico de commits do repositório desde a sua criação.
 
 ---
@@ -154,30 +159,41 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. Evidência da clonagem e inspeção (prints ou saída do terminal documentados).
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-01/`, por meio de um **Pull Request** (ou commit na branch de entrega combinada).
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-01/`, por meio de um **Pull Request** para a `main` do repositório oficial.
 
-**Nome do arquivo:** `docs/nota-m01-<seu-nome>.md`
+- **Branch:** `feat/github-m01-<seu-nome>`
+- **Título do PR e dos commits:** `feat(github-m01): descrição curta`
+- **Nome da nota:** `docs/nota-m01.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
+
+!!! info "Onde a prática acontece"
+    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
+
+    - `remotes.txt`: saída de `git remote -v` (com `origin` e `upstream`)
+    - `historico.txt`: saída de `git log --oneline -n 5`
 
 ```text
-.
+entregas/<seu-nome>/github/modulo-01/
 ├── docs/
-│   └── nota-m01-<seu-nome>.md
-├── src/
-│   └── .gitkeep
+│   └── nota-m01.md
 ├── entregaveis/
-│   └── .gitkeep
-└── README.md
-
+│   └── (evidências listadas acima)
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
+
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
+````markdown
 # Módulo 1 (GitHub): nota de [Seu Nome]
 
 ## Contexto
@@ -200,10 +216,12 @@ Passos para outra pessoa conseguir repetir a clonagem e verificação do remoto.
 
 ## Dúvidas que ficaram
 O que ainda não está claro para mim sobre repositórios remotos.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
 
 ---
 
 Links verificados em: 17/11/2026
-

@@ -1,6 +1,6 @@
 ---
 titulo: "Módulo 3: Gestão de Tarefas: Issues e Quadros Kanban (Projects)"
-trilha: "web scraping"
+trilha: "github"
 nivel: "iniciante"
 tempo_estimado: "25 minutos"
 pre_requisitos: "Módulo 2 (Sincronização)"
@@ -58,9 +58,14 @@ Nos projetos de **dashboards** e **web scraping** da Pi Júnior, os requisitos d
 
 ### Preparação do ambiente
 
-Acesse o repositório de treino pelo navegador e verifique se as abas **Issues** e **Projects** estão visíveis no menu superior do repositório. Consulte o [guia oficial de Issues do GitHub](https://docs.github.com/pt/issues/tracking-your-work-with-issues/about-issues).
+Acesse o **seu fork** pelo navegador e verifique se as abas **Issues** e **Projects** estão visíveis (em fork elas vêm desativadas: habilite em *Settings → General → Features*) no menu superior do repositório. Consulte o [guia oficial de Issues do GitHub](https://docs.github.com/pt/issues/tracking-your-work-with-issues/about-issues).
 
 Para conferir que você tem permissão para criar tarefas, clique na aba **Issues** e verifique se o botão verde **New issue** está habilitado para o seu usuário.
+
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 1 ("Gestão de Tarefas e Revisão de Código") e Template 1 (descrição de Issue). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
 
 ### Referências curadas
 
@@ -81,18 +86,18 @@ Para conferir que você tem permissão para criar tarefas, clique na aba **Issue
 
 ### Contexto
 
-Ao revisar a página inicial do repositório deste módulo (`Pijunior-TRAINEE/trainee-github`), a liderança técnica percebeu que o arquivo `README.md` ainda está com a descrição genérica do template e precisa de uma seção listando os membros da turma atual de trainees.
+Ao revisar a página inicial do seu fork do repositório deste módulo (`trainee-github`), a liderança técnica percebeu que o arquivo `README.md` ainda está com a descrição genérica do template e precisa de uma seção listando os membros da turma atual de trainees.
 
 ### Enunciado
 
-Crie uma **Issue** no repositório oficial solicitando a adição da seção de participantes no `README.md` (incluindo o seu nome na proposta). A issue deve ser escrita em Markdown contendo seções claras para explicar o objetivo da tarefa, o resultado esperado e um passo a passo numerado de como verificar a alteração. Atribua a issue a si mesmo, aplique uma etiqueta adequada (como `documentation` ou `enhancement`), vincule-a ao quadro Kanban do projeto (movendo o cartão para a coluna de trabalho ativo) e crie localmente uma branch seguindo a convenção que referencia o número gerado para essa issue.
+Crie uma **Issue no seu fork** solicitando a adição da seção de participantes no `README.md` (incluindo o seu nome na proposta). A issue deve ser escrita em Markdown contendo seções claras para explicar o objetivo da tarefa, o resultado esperado e um passo a passo numerado de como verificar a alteração. Atribua a issue a si mesmo, aplique uma etiqueta adequada (como `documentation` ou `enhancement`), vincule-a ao quadro Kanban do projeto (movendo o cartão para a coluna de trabalho ativo) e crie localmente uma branch seguindo a convenção que referencia o número gerado para essa issue.
 
 ### Requisitos e restrições
 
 - A issue deve usar formatação Markdown (`##` para subtítulos e listas numeradas).
 - É obrigatório preencher os campos *Assignees* (você) e *Labels* (ex: `documentation`).
 - A branch local criada deve conter o número exato da issue (ex: `docs/15-adiciona-participantes`).
-- Tempo sugerido: 20 minutos.
+- Tempo sugerido para o desafio: 20 minutos.
 
 ### Pistas
 
@@ -148,30 +153,40 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. Link da Issue criada e print do quadro Kanban atualizado.
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-03/`, por meio de um **Pull Request**.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-03/`, por meio de um **Pull Request** para a `main` do repositório oficial.
 
-**Nome do arquivo:** `docs/nota-m03-<seu-nome>.md`
+- **Branch:** `feat/github-m03-<seu-nome>`
+- **Título do PR e dos commits:** `feat(github-m03): descrição curta`
+- **Nome da nota:** `docs/nota-m03.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
+
+!!! info "Onde a prática acontece"
+    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
+
+    - `links.md`: link da Issue e do quadro Kanban, ambos no seu fork
 
 ```text
-.
+entregas/<seu-nome>/github/modulo-03/
 ├── docs/
-│   └── nota-m03-<seu-nome>.md
-├── src/
-│   └── .gitkeep
+│   └── nota-m03.md
 ├── entregaveis/
-│   └── .gitkeep
-└── README.md
-
+│   └── (evidências listadas acima)
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
+
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
+````markdown
 # Módulo 3 (GitHub): nota de [Seu Nome]
 
 ## Contexto
@@ -194,10 +209,12 @@ Passos para criar uma issue padronizada e vinculá-la ao fluxo de trabalho.
 
 ## Dúvidas que ficaram
 O que ainda não está claro para mim sobre gestão de tarefas no GitHub.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
 
 ---
 
 Links verificados em: 17/11/2026
-

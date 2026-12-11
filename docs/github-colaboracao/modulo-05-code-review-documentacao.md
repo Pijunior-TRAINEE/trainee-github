@@ -1,6 +1,6 @@
 ---
 titulo: "Módulo 5: Code Review e Documentação (README.md)"
-trilha: "web scraping"
+trilha: "github"
 nivel: "intermediário"
 tempo_estimado: "30 minutos"
 pre_requisitos: "Módulo 4 (Pull Requests)"
@@ -58,7 +58,7 @@ Na Pi Júnior, a rotatividade semestral de projetos exige que qualquer membro co
 
 ### Preparação do ambiente
 
-Acesse a aba **Pull Requests** do repositório de treino e localize o PR de um colega (ou um PR de exemplo indicado pelo líder). Consulte o [guia oficial sobre revisão de alterações em Pull Requests](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews).
+Acesse a aba **Pull Requests** do fork de um colega (ou o seu, em dupla) e localize o PR de um colega (ou um PR de exemplo indicado pelo líder). Consulte o [guia oficial sobre revisão de alterações em Pull Requests](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews).
 
 Para conferir se o projeto possui um `README.md` na raiz do seu repositório local, execute:
 
@@ -68,6 +68,11 @@ ls -la README.md
 ```
 
 O terminal deve confirmar a existência do arquivo na pasta principal do projeto.
+
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 4.3 (critérios e etiqueta de code review) e seção 3.3 (estrutura de `README.md`). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
 
 ### Referências curadas
 
@@ -94,14 +99,14 @@ Um repositório da Pi Júnior está sem instruções claras de como rodar o proj
 
 Este desafio possui duas frentes práticas:
 
-1. **Revisão:** Acesse o Pull Request de um colega no repositório de treino, analise a aba *Files changed*, deixe pelo menos um comentário construtivo em uma linha específica utilizando a ferramenta de revisão do GitHub e finalize sua revisão escolhendo o status adequado (*Comment*, *Approve* ou *Request changes*).
+1. **Revisão:** Acesse o Pull Request de um colega (aberto no fork dele), analise a aba *Files changed*, deixe pelo menos um comentário construtivo em uma linha específica utilizando a ferramenta de revisão do GitHub e finalize sua revisão escolhendo o status adequado (*Comment*, *Approve* ou *Request changes*).
 2. **Documentação:** Em uma nova branch, elabore ou reestruture o arquivo `README.md` do projeto de modo que qualquer pessoa consiga clonar, instalar dependências, executar o código e entender a organização de pastas sem ajuda externa, submetendo essa melhoria via Pull Request.
 
 ### Requisitos e restrições
 
 * O comentário no Code Review deve ser respeitoso, específico e propor uma melhoria ou validar um ponto positivo.
 * O `README.md` deve conter obrigatoriamente as seções: *Descrição*, *Como instalar*, *Como usar*, *Estrutura de arquivos* e *Responsáveis*.
-* Tempo sugerido: 30 minutos.
+* Tempo sugerido para o desafio: 30 minutos.
 
 ### Pistas
 
@@ -166,30 +171,40 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. Print ou link do Code Review realizado + `README.md` atualizado via PR.
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** na pasta `entregas/<seu-nome>/github-colaboracao/modulo-05/`, por meio de um **Pull Request**.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-05/`, por meio de um **Pull Request** para a `main` do repositório oficial.
 
-**Nome do arquivo:** `docs/nota-m05-<seu-nome>.md`
+- **Branch:** `feat/github-m05-<seu-nome>`
+- **Título do PR e dos commits:** `feat(github-m05): descrição curta`
+- **Nome da nota:** `docs/nota-m05.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
+
+!!! info "Onde a prática acontece"
+    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
+
+    - `links.md`: link da sua revisão no PR do colega e do PR do seu `README.md`
 
 ```text
-.
+entregas/<seu-nome>/github/modulo-05/
 ├── docs/
-│   └── nota-m05-<seu-nome>.md
-├── src/
-│   └── .gitkeep
+│   └── nota-m05.md
 ├── entregaveis/
-│   └── .gitkeep
-└── README.md
-
+│   └── (evidências listadas acima)
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
+
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
+````markdown
 # Módulo 5 (GitHub): nota de [Seu Nome]
 
 ## Contexto
@@ -212,8 +227,11 @@ Passos para realizar um Code Review completo no GitHub e estruturar um README pr
 
 ## Dúvidas que ficaram
 O que ainda não está claro para mim sobre revisão de código e documentação.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
 
 ---
 

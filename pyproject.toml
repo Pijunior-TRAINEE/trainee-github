@@ -2,12 +2,11 @@
 name = "trainee-github"
 version = "0.1.0"
 description = "Material didático e repositório de entregas do Programa de Trainee — Projetos Pi Júnior UFMG"
-authors = [
-    { name = "Danilo Rocha", email = "alvarenga.danilorocha@gmail.com" }
-]
-requires-python = ">=3.14"
+readme = "README.md"
+requires-python = ">=3.12"
 dependencies = [
-    "mkdocs-material>=9.8.1",
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.0",
 ]
 
 [tool.uv]
