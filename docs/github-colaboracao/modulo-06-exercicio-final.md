@@ -1,287 +1,163 @@
 ---
-titulo: "Módulo 6: Desafio Final - O Ciclo Colaborativo Completo no GitHub"
+titulo: "Desafio final: o ciclo colaborativo completo"
 trilha: "github"
 nivel: "avançado"
 tempo_estimado: "45 minutos"
-pre_requisitos: "Módulos 1 ao 5 (GitHub) e Trilha de Git"
+pre_requisitos: "Módulos 1 a 5 e a trilha de Git"
 autor: "Pi Júnior"
 revisor: "Equipe Técnica"
-atualizado_em: "17/11/2026"
+atualizado_em: "25/12/2026"
 ---
 
-# Módulo 6: Desafio Final - O Ciclo Colaborativo Completo no GitHub
+# Desafio final: o ciclo colaborativo completo
 
-## Objetivos de aprendizagem
+Ao final, você percorre sozinho o fluxo oficial da Pi Júnior, da issue ao merge, e deixa o seu computador limpo no fim. Vem depois dos módulos 1 a 5 e de toda a trilha de Git; a próxima trilha é a de [Kanban](https://pijunior-trainee.github.io/trainee-kanban/), que mostra como organizar esse trabalho em equipe.
 
-Ao final do módulo, o trainee será capaz de:
+**Tempo:** cerca de 1h05, sem contar a nota e a entrega: 10 nesta página, 10 nas leituras indicadas e 45 no desafio.
 
-- Executar de ponta a ponta o fluxo colaborativo oficial de 6 passos da Pi Júnior sem consultar tutoriais passo a passo.
-- Integrar gestão ágil (Issue e Kanban) com engenharia de software (Branch, Commits, Push, Pull Request e Code Review).
-- Manter o ambiente local limpo e sincronizado após a conclusão de um ciclo de entrega na nuvem.
+## 1. O mapa
 
----
+É o fluxo real de um projeto, em seis passos:
 
-## 1. Mapa do conceito
+```mermaid
+flowchart TB
+    A[1: Base<br/>main atualizada] --> B[2: Branch<br/>com o número da issue]
+    B --> C[3: Commits<br/>pequenos e sem segredos]
+    C --> D[4: Push<br/>para o seu fork]
+    D --> E[5: Pull Request<br/>com Closes]
+    E --> F[6: Revisão, merge<br/>e limpeza]
+    F -. próxima tarefa .-> A
+```
 
-### O que é
+| Passo | Comando ou ação | Onde rever |
+|---|---|---|
+| 1. Base | `git switch main` e `git pull`. Nunca comece de uma base desatualizada. | [módulo 2](modulo-02-sincronizacao.md) |
+| 2. Branch | `git switch -c feat/<numero-issue>-<descricao>` | [módulo 3](modulo-03-gestao-de-tarefas.md) |
+| 3. Commits | `git add` seletivo e `git commit`. Nada de segredos nem temporários. | [trilha de Git](https://pijunior-trainee.github.io/trainee-git/) |
+| 4. Push | `git push -u origin <branch>` | [módulo 2](modulo-02-sincronizacao.md) |
+| 5. Pull Request | Descrição completa, com `Closes #X` | [módulo 4](modulo-04-pull-requests.md) |
+| 6. Revisão e limpeza | Revisão, merge, `git pull` na `main` e branches apagadas | [módulos 4](modulo-04-pull-requests.md) e [5](modulo-05-code-review-documentacao.md) |
 
-Este módulo é a simulação completa do fluxo de trabalho real de um consultor de projetos da Pi Júnior. Você vai percorrer os **seis pilares da colaboração**: (1) manter o repositório clonado e atualizado, (2) criar uma branch vinculada a uma tarefa planejada, (3) desenvolver com commits limpos e seguros, (4) publicar a branch na nuvem, (5) abrir um Pull Request rastreável e (6) passar por revisão, merge e sincronização final.
+**Rastreabilidade** é poder ir de uma linha de código ao commit, ao PR e à issue que pediu a mudança.
 
-### Por que importa na Pi Júnior
+!!! info "Na Pi Júnior"
+    Seja em scraping, em dashboards ou em agentes de IA, esse ciclo é o padrão da empresa. Quem entende o *porquê* de cada etapa não trava quando um `push` é recusado ou quando um colega atualiza a `main` no meio do dia.
 
-Seja desenvolvendo um extrator de dados em **web scraping**, um painel em **dashboards** ou um fluxo de **agentes de IA**, este ciclo de 6 passos é o padrão operacional da empresa. Quem domina o *porquê* de cada etapa nunca trava quando um `push` é rejeitado ou quando um colega atualiza a `main` no meio do dia.
-
-### Como se conecta com o resto
-
-- **Vem antes:** Módulos 1 ao 5 da trilha de GitHub e toda a trilha de Git local.
-- **Vem depois:** Nenhum.
-
-### Vocabulário-chave
-
-| Termo | O que significa (em uma linha) |
-| :--- | :--- |
-| **Ciclo de 6 Passos** | Fluxo padrão: Clonar/Atualizar -> Branch -> Commits -> Push -> Pull Request -> Revisão e Merge. |
-| **Rastreabilidade** | Capacidade de ligar uma linha de código a um commit, a um PR e à issue que originou a demanda. |
-| **Sincronização Pós-Merge** | Ato de voltar à `main`, puxar a versão integrada (`git pull`) e apagar branches já utilizadas. |
-| **Segurança de Repositório** | Garantia de que nenhuma chave de API, token ou dado sensível entrou no histórico remoto. |
-
----
-
-## 2. Mínimo para começar
-
-### O essencial
-
-- **Passo 1 (Base):** `git switch main` + `git pull` (Nunca inicie uma tarefa a partir de uma base desatualizada).
-- **Passo 2 (Isolamento):** `git switch -c feat/<numero-issue>-<descricao>` (Trabalhe isolado da `main`).
-- **Passo 3 (Registro):** `git add` seletivo + `git commit` semântico (Nunca envie segredos ou arquivos temporários).
-- **Passo 4 (Nuvem):** `git push -u origin <branch>` (Torne seu trabalho visível e seguro no GitHub).
-- **Passo 5 e 6 (Revisão e Fechamento):** PR com `Closes #X` -> Code Review -> Merge -> Limpeza local e remota.
-
-### Preparação do ambiente
-
-Certifique-se de que está autenticado no GitHub, com o repositório de treino clonado na sua máquina e sem alterações não comitadas pendentes. Consulte o [guia de fluxo do GitHub (GitHub Flow)](https://docs.github.com/pt/get-started/using-github/github-flow).
-
-Para conferir que o seu ambiente local está limpo e pronto para iniciar o desafio final, execute:
+**Para começar,** na pasta do seu fork, confira se está tudo limpo. A resposta deve ter *nothing to commit, working tree clean*:
 
 ```bash
 git switch main && git status
-
 ```
 
-O resultado deve confirmar que você está na branch `main` e exibir *"nothing to commit, working tree clean"*.
+**Leia:** a seção 5 de [GitHub: Colaboração e Code Review, na Pi lib](https://pijunior-ufmg.github.io/pi-lib/tools/github/#5-casos-de-uso-e-exemplos), o guia prático do primeiro Pull Request; e o [Fluxo do GitHub](https://docs.github.com/pt/get-started/using-github/github-flow), para revisar o ciclo de branches e PRs (10 min).
 
-### Material de apoio na Pi lib
+### Pronto para o desafio?
 
-!!! info "Leia antes de começar"
-    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 5, guia prático "Do Clone ao Pull Request". O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+- [ ] Sei explicar de memória os seis passos e por que cada um existe.
+- [ ] Sei o que fazer se o GitHub recusar o meu `push` com *fetch first*.
+- [ ] Estou no terminal, na pasta do repositório, com a `main` limpa.
 
-### Referências curadas
+## 2. Desafio: o projeto bagunça
 
-| Recurso | Tipo | Idioma | Tempo | O que aproveitar |
-| --- | --- | --- | --- | --- |
-| [Fluxo do GitHub (GitHub Flow) - GitHub Docs](https://docs.github.com/pt/get-started/using-github/github-flow) | documentação oficial | pt | 10 min | Revisar a visão geral do ciclo de vida de branches e Pull Requests. |
+Um colega passou para você o `projeto-bagunca`, um programa em Python que lê as notas de uma turma, calcula a média e diz quem foi aprovado (média maior ou igual a 7). Ele funciona, mas está tudo misturado: código, teste, dados, rascunho, anotações pessoais e log. A sua missão é entregá-lo **organizado e funcionando**, passando pelo ciclo inteiro.
 
-### Estou pronto para o desafio?
-
-* [ ] Sei explicar de memória os 6 passos do fluxo colaborativo e por que cada um existe.
-* [ ] Sei como resolver se o GitHub recusar meu `push` com a mensagem `fetch first`.
-* [ ] Estou com o terminal aberto na pasta do repositório de treino e com a `main` limpa.
-
----
-
-## 3. Desafio aberto
- 
-### Contexto
- 
-Você recebeu de um colega o `projeto-bagunca`, um programa em Python que lê as notas de uma turma, calcula a média de cada aluno e diz quem foi aprovado (média maior ou igual a 7). Ele funciona, mas está todo misturado na mesma pasta: código, teste, dados, rascunho, anotações pessoais e log. Sua missão é entregar esse projeto **organizado e funcionando**, passando por todo o ciclo colaborativo, da demanda no quadro da equipe até a integração na `main` do seu fork.
- 
 O ponto de partida está em `desafios/modulo-06/projeto-bagunca/`, na raiz do repositório.
 
-### Enunciado
- 
-1. **Planejamento (no seu fork):** abra uma **Issue** detalhada propondo a organização do projeto e posicione o cartão no quadro Kanban (*Projects*).
-2. **Base e branch:** atualize a `main` com o `upstream` e crie uma branch vinculada ao número da issue.
-3. **Organização:** copie a pasta `desafios/modulo-06/projeto-bagunca` para `entregas/<seu-nome>/github/modulo-06/projeto-organizado/` e reorganize-a seguindo a estrutura abaixo. O projeto precisa continuar funcionando depois da reorganização.
-4. **Segurança:** Rascunhos, anotações pessoais, logs e temporários não podem ser entregues no github.
-5. **Entrega:** rode o verificador, envie a branch para o seu fork e abra um **Pull Request** vinculando o fechamento automático da issue (`Closes #...`), documentando como conferir o resultado e solicitando a revisão do seu parceiro.
-6. **Revisão e fechamento:** ajuste o que o revisor pedir, revise o PR do seu parceiro e, após o merge, sincronize o ambiente local apagando a branch obsoleta.
-### Estrutura de partida (o que você recebe)
- 
-```text
-projeto-bagunca/
-├── README.md
-├── anotacoes_pessoais.txt
-├── calcular_aprovacao.py
-├── notas.csv
-├── rascunho_calculo.py
-├── saida.log
-└── test_calculo.py
+!!! tip "Nunca programou em Python?"
+    Tudo bem: o desafio é o fluxo, e não o código. Você vai rodar comandos prontos e corrigir dois **caminhos de arquivo** que quebram quando as pastas mudam. A pista 3 diz onde eles estão, e vale pedir ajuda pela [escada](../index.md#escada-de-ajuda).
+
+**1. Veja funcionando.** Entre na pasta e rode, antes de mexer em qualquer coisa:
+
+```bash
+python3 calcular_aprovacao.py
+python3 -m unittest discover
 ```
- 
-Antes de mexer em qualquer coisa, entre na pasta e rode `python calcular_aprovacao.py` e `python -m unittest discover` para ver o projeto funcionando.
- 
-### Estrutura esperada (o que você entrega)
- 
-```text
-projeto-organizado/
-├── src/
-│   └── calcular_aprovacao.py
-├── tests/
-│   └── test_calculo.py
-├── data/
-│   └── notas.csv
-├── .gitignore
-└── README.md
+
+**2. Planeje.** No seu fork, abra uma issue detalhada propondo a organização e ponha o cartão no seu quadro.
+
+**3. Prepare a base.** Atualize a `main` com o `upstream` e crie uma branch com o número da issue.
+
+**4. Organize.** Copie a pasta para `entregas/<seu-nome>/github/modulo-06/projeto-organizado/` e deixe-a assim:
+
+| Você recebe | Você entrega |
+|---|---|
+| `calcular_aprovacao.py` | `src/calcular_aprovacao.py` |
+| `test_calculo.py` | `tests/test_calculo.py` |
+| `notas.csv` | `data/notas.csv` |
+| `README.md` | `README.md`, com a estrutura e os comandos novos |
+| (não existe) | `.gitignore`, que bloqueia `.env`, `*.log` e `__pycache__/` |
+| `anotacoes_pessoais.txt`, `rascunho_calculo.py`, `saida.log` | Você decide: é projeto ou é lixo? |
+
+O critério: se o arquivo não ajuda quem vai trabalhar no projeto depois de você, ele não entra. Rascunhos, anotações pessoais, logs e temporários não vão para o GitHub.
+
+**5. Faça funcionar de novo,** a partir da raiz do `projeto-organizado`, com estes dois comandos:
+
+```bash
+python3 src/calcular_aprovacao.py
+python3 -m unittest discover -s tests
 ```
- 
-Decida por conta própria o que é lixo e o que é projeto. Dica de critério: se o arquivo não ajuda quem vai trabalhar no projeto depois de você, ele não entra.
- 
-### Requisitos e restrições
- 
-- Todo o fluxo deve ser rastreável: Issue -> Branch com número da issue -> PR com `Closes #numero` -> Merge -> Issue fechada automaticamente. Issue, branch e PR vivem no seu fork.
-- O projeto organizado deve **funcionar a partir da raiz da pasta**, com estes dois comandos:
-  ```bash
-  python src/calcular_aprovacao.py
-  python -m unittest discover -s tests
-  ```
- 
-  Mover arquivos quebra caminhos e imports. Encontrar e corrigir isso faz parte do desafio.
-- O `README.md` deve ser atualizado com a nova estrutura e com os novos comandos.
-- O `.gitignore` deve bloquear `.env`, `*.log` e `__pycache__/`.
-- Faça **pelo menos 3 commits semânticos** em etapas lógicas (por exemplo: estrutura de pastas, correção de caminhos, limpeza e `.gitignore`). Um commit único com tudo não será aceito.
-- Seu PR deve alterar **somente** arquivos dentro de `entregas/<seu-nome>/github/modulo-06/`.
-- Arquivos sensíveis ou de teste local (como o `.env` falso) **não podem** aparecer nos arquivos alterados do Pull Request.
-- Ao final, o comando `git branch` local deve listar apenas a `main`, e a pasta `projeto-organizado` deve estar presente nela após o `git pull`.
-- Tempo sugerido para o desafio: 45 minutos.
-### Pistas
- 
-Abra uma pista por vez, só quando estiver realmente travado.
- 
+
+Mover arquivos quebra caminhos e importações. Achar e corrigir isso faz parte do desafio. O erro assusta pelo tamanho, mas quase tudo se resolve com duas linhas:
+
+![Terminal: erro do Python com a última linha marcada, que diz que o arquivo notas.csv não foi encontrado](../assets/github/gh-21-caminho-quebrado.png)
+
+**6. Confira com o verificador,** na raiz do repositório. Ele diz exatamente o que falta:
+
+```bash
+python3 desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github/modulo-06/projeto-organizado
+```
+
+![Terminal: o verificador lista os problemas que ainda faltam resolver](../assets/github/gh-19-verificador.png)
+
+**7. Abra o PR no seu fork,** com `Closes #...`, explicando como conferir o resultado, e peça a revisão do seu parceiro. Ajuste o que ele pedir e revise o PR dele.
+
+**8. Junte e limpe.** Depois do merge, atualize a sua `main` e apague a branch.
+
+**Regras**
+
+- Tudo rastreável: issue → branch com o número → PR com `Closes #numero` → merge → issue fechada sozinha. Os três vivem no seu fork.
+- **Pelo menos 3 commits** em etapas lógicas, como pastas, correção de caminhos, limpeza e `.gitignore`. Um commit único com tudo não será aceito.
+- O PR altera **somente** arquivos dentro de `entregas/<seu-nome>/github/modulo-06/`.
+- Arquivos sensíveis ou de teste, como o `.env` falso, não podem aparecer no PR.
+- No fim, o `git branch` lista só a `main`, e o `projeto-organizado` está nela depois do `git pull`.
+
+**Tempo sugerido:** 45 min. Abra uma pista por vez, só quando estiver realmente travado.
+
 ??? tip "Pista 1: por onde começar"
- 
-    Comece pelo planejamento na nuvem (Issue e Kanban) antes de qualquer `git switch -c`. Depois de copiar o projeto, rode os dois comandos na cópia **antes de mexer em qualquer coisa**: assim você sabe o que funciona hoje e o que deve voltar a funcionar no fim.
- 
-??? tip "Pista 2: uma ferramenta ou conceito útil"
- 
-    Para o segredo, crie um `.env` com um valor falso na raiz do `projeto-organizado` e rode `git check-ignore -v .env`. Se nada for exibido, o arquivo **não** está ignorado. Para a organização, rode o verificador com frequência: ele diz exatamente o que falta.
- 
-    ```bash
-    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github/modulo-06/projeto-organizado
-    ```
- 
-    Antes do `git push`, rode também `git status` e `git diff --staged` para auditar o que será enviado.
- 
+    Comece no site, pela issue e pelo quadro, antes de qualquer `git switch -c`. Depois de copiar o projeto, rode os dois comandos na cópia **antes de mexer**: assim você sabe o que precisa voltar a funcionar no fim.
+
+??? tip "Pista 2: um conceito útil"
+    Para testar o `.gitignore`, crie um `.env` com um valor falso na raiz do `projeto-organizado` e rode `git check-ignore -v .env`. Se nada aparecer, ele **não** está ignorado. Rode o verificador várias vezes e, antes do `git push`, revise com `git status` e `git diff --staged`.
+
 ??? tip "Pista 3: um ponto de atenção"
- 
-    Depois de mover os arquivos, dois lugares param de funcionar: o caminho que `calcular_aprovacao.py` usa para ler o `notas.csv`, e o caminho que o teste usa para encontrar o código-fonte (procure o comentário `TODO(organizacao)` em `test_calculo.py`).
- 
-    Depois do merge na interface web, você ainda estará na branch antiga. Rode `git switch main`, `git pull origin main` e, por fim, `git branch -d <nome-da-branch>`.
- 
-### Critérios de pronto
- 
-O desafio está concluído quando:
- 
-- [ ] A Issue original, no seu fork, consta como **Closed** automaticamente após o merge do Pull Request.
-- [ ] O verificador termina com `RESULTADO: projeto organizado corretamente.`
-- [ ] A pasta `projeto-organizado` está integrada na `main` do seu fork, sem `.env`, rascunhos, anotações pessoais ou logs.
-- [ ] O PR alterou apenas arquivos da sua pasta de entrega e o histórico mostra pelo menos 3 commits semânticos.
-- [ ] Você revisou o PR de um parceiro (comentário ou aprovação registrados).
-- [ ] Sua máquina local está limpa e atualizada, com apenas a `main` listada em `git branch`.
----
+    Dois lugares param de funcionar depois da mudança: o caminho que o `calcular_aprovacao.py` usa para ler o `notas.csv`, e o caminho que o teste usa para achar o código (procure `TODO(organizacao)` no `test_calculo.py`).
 
-## 4. Pergunta de pesquisa
+    Depois do merge no site, você ainda está na branch antiga. Rode `git switch main`, `git pull origin main` e `git branch -d <branch>`.
 
-### A pergunta
+## 3. Pergunta de pesquisa
 
-Imagine que, mesmo com todo o cuidado, você comitou e deu `git push` de uma **chave de API secreta** para um repositório no GitHub, e percebeu isso logo após abrir o Pull Request. Por que simplesmente apagar a linha da chave em um novo commit **não resolve** o problema de segurança, e quais são as duas ações obrigatórias imediatas que você deve tomar?
+Você enviou uma **chave de API** para o GitHub e só percebeu depois de abrir o PR. Por que apagar a linha em um novo commit **não resolve**, e quais são as duas ações obrigatórias e imediatas? Vazar uma credencial é o incidente mais grave em projetos de tecnologia, e agir rápido protege a Pi Júnior e os clientes. Responda em 3 a 6 linhas na nota, com as fontes e, se puder, como testou ou simulou a prevenção. Para buscar: *vazamento chave api github o que fazer*, *removing sensitive data from a repository github*, *revogar token vazado*.
 
-### Por que essa pergunta
+## 4. Entrega
 
-Vazamento de credenciais é o incidente mais grave em projetos de tecnologia. Saber como agir imediatamente diante de um vazamento protege tanto a Pi Júnior quanto os clientes que confiam seus sistemas à empresa.
+A entrega vai em `entregas/<seu-nome>/github/modulo-06/`, com a nota em `docs/nota-m06.md`, a pasta `projeto-organizado/` e, em `entregaveis/`:
 
-### Por onde começar (opcional)
+- `links.md`: links da issue, do seu PR e da sua revisão no PR do parceiro, todos nos forks;
+- `verificador.txt`: saída do verificador, com `RESULTADO: projeto organizado corretamente.`
 
-* Palavras-chave para buscar: *vazamento chave api github o que fazer, removing sensitive data from a repository github, revogar token vazado*.
+O projeto organizado já está na `main` do seu fork. Para levá-lo à branch de entrega, criada a partir do repositório oficial:
 
-### Como responder
-
-Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
-
-1. a resposta, com suas palavras;
-2. as fontes consultadas (com link);
-3. se possível, como você testou ou simulou a prevenção na prática.
-
----
-
-## 5. Entregável documentado
-
-### O que entregar
-
-1. As **evidências** do desafio (veja abaixo).
-2. Uma **nota em Markdown** com o modelo abaixo.
-
-**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-06/`, por meio de um **Pull Request** para a `main` do repositório oficial.
-
-- **Branch:** `feat/github-m06-<seu-nome>`
-- **Título do PR e dos commits:** `feat(github-m06): descrição curta`
-- **Nome da nota:** `docs/nota-m06.md`
-
-### Evidências e estrutura de arquivos
-
-!!! info "Onde a prática acontece"
-    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
-
-    - `links.md`: links da Issue, do seu PR e da revisão do PR do parceiro (todos no fork)
-    - `verificador.txt`: saída do verificador (`RESULTADO: projeto organizado corretamente.`)
-    - `projeto-organizado/`: o projeto final, nesta pasta
-
-```text
-entregas/<seu-nome>/github/modulo-06/
-├── docs/
-│   └── nota-m06.md
-├── entregaveis/
-│   ├── (evidências listadas acima)
-│   └── projeto-organizado/
-└── README.md                  # Como reproduzir o exercício, passo a passo
+```bash
+git fetch upstream
+git switch -c feat/github-m06-<seu-nome> upstream/main
+git restore --source main -- entregas/<seu-nome>/github/modulo-06
 ```
 
-Observações:
+Título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o programa parou de funcionar depois que mudei as pastas; a última linha do erro dizia qual arquivo ele não achava".
 
-- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
-- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
-- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
-
-### Modelo da nota
-
-````markdown
-# Módulo 6 (GitHub - Desafio Final): nota de [Seu Nome]
-
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases.
-
-## O que eu fiz
-Links da Issue e do Pull Request, descrição do fluxo de 6 passos executado e os principais comandos utilizados.
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei durante o ciclo colaborativo, e como saí dele.
-
-## Resposta à pergunta de pesquisa
-Minha resposta sobre por que apagar a chave num novo commit não basta e o que fazer imediatamente.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passo a passo resumido do ciclo colaborativo completo para que outro trainee consiga executar.
-
-## Dúvidas que ficaram
-O que ainda gostaria de aprofundar antes de iniciar os projetos reais nas trilhas técnicas.
-````
-
-### Como a nota é avaliada
-
-Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
-
----
-
-Links verificados em: 17/11/2026
+- [ ] A issue, no meu fork, foi **fechada** sozinha pelo merge do PR.
+- [ ] O verificador termina com `RESULTADO: projeto organizado corretamente.`
+- [ ] O `projeto-organizado` está na `main` do meu fork, sem `.env`, rascunhos, anotações ou logs.
+- [ ] O PR alterou só a minha pasta de entrega e tem pelo menos 3 commits.
+- [ ] Revisei o PR de um parceiro.
+- [ ] O meu computador está limpo: o `git branch` lista só a `main` antes de eu criar a branch de entrega.

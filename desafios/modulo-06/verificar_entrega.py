@@ -1,7 +1,7 @@
 """Verificador do desafio do Módulo 6 (GitHub e Colaboração).
 
 Uso (a partir da raiz do repositório):
-    python desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github/modulo-06/projeto-organizado
+    python3 desafios/modulo-06/verificar_entrega.py entregas/<seu-nome>/github/modulo-06/projeto-organizado
 
 Confere a estrutura do projeto organizado, a ausência de arquivos que não devem
 ser entregues, o `.gitignore`, o README e se os dois comandos do desafio funcionam.
@@ -21,8 +21,8 @@ REQUIRED_FILES = [
 FORBIDDEN_PATTERNS = ["anotacoes*", "rascunho*", "*.log", "__pycache__"]  # .env falso é permitido: o .gitignore o bloqueia
 GITIGNORE_RULES = [".env", "*.log", "__pycache__/"]
 COMMANDS = [
-    ([sys.executable, "src/calcular_aprovacao.py"], "python src/calcular_aprovacao.py"),
-    ([sys.executable, "-m", "unittest", "discover", "-s", "tests"], "python -m unittest discover -s tests"),
+    ([sys.executable, "src/calcular_aprovacao.py"], "python3 src/calcular_aprovacao.py"),
+    ([sys.executable, "-m", "unittest", "discover", "-s", "tests"], "python3 -m unittest discover -s tests"),
 ]
 
 
