@@ -9,6 +9,7 @@ theme:
   features:
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - content.code.copy
 markdown_extensions:
   - admonition
@@ -18,19 +19,24 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
   - Início: index.md
   - GitHub e Colaboração:
       - Visão geral: github-colaboracao/index.md
-      - "Repositórios Remotos, Origin e Clonagem": github-colaboracao/modulo-01-fundamentos.md
-      - "Sincronização: Push, Fetch e Pull": github-colaboracao/modulo-02-sincronizacao.md
-      - "Gestão de Tarefas: Issues e Quadros Kanban (Projects)": github-colaboracao/modulo-03-gestao-de-tarefas.md
-      - "Pull Requests e Integração de Código": github-colaboracao/modulo-04-pull-requests.md
-      - "Code Review e Documentação (README.md)": github-colaboracao/modulo-05-code-review-documentacao.md
-      - "Exercício Final: O Ciclo Colaborativo Completo": github-colaboracao/modulo-06-exercicio-final.md
+      - "1. Fork, origin e clone": github-colaboracao/modulo-01-fundamentos.md
+      - "2. Push, fetch e pull": github-colaboracao/modulo-02-sincronizacao.md
+      - "3. Issues e quadro": github-colaboracao/modulo-03-gestao-de-tarefas.md
+      - "4. Pull Requests": github-colaboracao/modulo-04-pull-requests.md
+      - "5. Code review e README": github-colaboracao/modulo-05-code-review-documentacao.md
+      - "6. Desafio final": github-colaboracao/modulo-06-exercicio-final.md
+  - "Como entregar (Pi lib)": https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

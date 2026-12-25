@@ -7,6 +7,6 @@ Projeto de treino da Pi Júnior: lê as notas de uma turma, calcula a média de 
 Tudo está na mesma pasta:
 
 ```bash
-python calcular_aprovacao.py
-python -m unittest discover
+python3 calcular_aprovacao.py
+python3 -m unittest discover
 ```

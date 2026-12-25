@@ -1,220 +1,119 @@
 ---
-titulo: "Módulo 3: Gestão de Tarefas: Issues e Quadros Kanban (Projects)"
+titulo: "Tarefas: issues e quadro"
 trilha: "github"
 nivel: "iniciante"
 tempo_estimado: "25 minutos"
-pre_requisitos: "Módulo 2 (Sincronização)"
+pre_requisitos: "[Módulo 2](modulo-02-sincronizacao.md)"
 autor: "Pi Júnior"
 revisor: "Equipe Técnica"
-atualizado_em: "17/11/2026"
+atualizado_em: "25/12/2026"
 ---
 
-# Módulo 3: Gestão de Tarefas: Issues e Quadros Kanban (Projects)
+# Tarefas: issues e quadro
 
-## Objetivos de aprendizagem
+Ao final, você escreve issues claras, acompanha o trabalho em um quadro do GitHub Projects e liga cada branch à tarefa que a originou. Vem depois de [Sincronização](modulo-02-sincronizacao.md); o próximo é [Pull Requests](modulo-04-pull-requests.md).
 
-Ao final do módulo, o trainee será capaz de:
+**Tempo:** cerca de 50 min, sem contar a nota e a entrega: 5 nesta página, 25 nas leituras indicadas e 20 no desafio.
 
-- Redigir **Issues** claras, estruturadas e reproduzíveis para relatar bugs ou propor melhorias.
-- Organizar e acompanhar o fluxo de trabalho da equipe utilizando o quadro Kanban do **GitHub Projects**.
-- Vincular branches de código diretamente às tarefas planejadas através da numeração de issues.
+## 1. O mapa
 
----
+Antes de abrir o editor, o time combina *o que* será feito e *por quem*. Cada tarefa vira uma **issue**, com um número único, e esse número acompanha o trabalho até o fim:
 
-## 1. Mapa do conceito
+```mermaid
+flowchart TB
+    I[Issue 12<br/>o que fazer e por quê] --> B[Branch<br/>fix/12-erro-paginacao]
+    B --> P[Pull Request<br/>com Closes #12]
+    P --> M[Merge]
+    M --> F[A issue 12 se<br/>fecha sozinha]
+```
 
-### O que é
+| Termo | O que é |
+|---|---|
+| Issue | O registro de uma tarefa, bug, melhoria ou dúvida, com um número, como `#12`. |
+| *Assignee* | A pessoa responsável por aquela issue. |
+| *Label* | Etiqueta colorida com o tipo da tarefa, como `bug`, `enhancement` ou `documentation`. |
+| GitHub Projects | Um quadro em colunas (*A fazer*, *Em andamento*, *Em revisão*, *Concluído*) onde as issues andam conforme o trabalho avança. |
 
-Antes de abrir o editor de código, o time precisa combinar *o que* será feito e *quem* fará. No GitHub, cada unidade de trabalho é registrada como uma **Issue** — um cartão de tarefa que documenta um problema (bug), uma nova funcionalidade ou uma dúvida técnica, recebendo um número único (ex: `#12`). Para visualizar o andamento de todas as issues sem precisar perguntar a cada colega, utilizamos o **GitHub Projects**, um quadro visual em colunas (estilo Kanban: *A fazer*, *Em andamento*, *Em revisão*, *Concluído*).
+**Uma boa issue tem:** título específico, contexto ou problema, comportamento esperado e passos para reproduzir ou conferir. O mesmo pedido, antes e depois:
 
-### Por que importa na Pi Júnior
+| Parte | Vaga | Clara |
+|---|---|---|
+| Título | "o site não funciona" | "Coleta para na página 2 da listagem de imóveis" |
+| Contexto | (vazio) | "O robô lê 20 anúncios e termina sem erro. A listagem tem 9 páginas." |
+| Esperado | "arrumar" | "Ler as 9 páginas e salvar todos os anúncios." |
+| Como conferir | (vazio) | "1. Rodar a coleta. 2. Contar as linhas do CSV. 3. Comparar com o total do site." |
 
-Nos projetos de **dashboards** e **web scraping** da Pi Júnior, os requisitos do cliente mudam e bugs aparecem em produção. Sem issues bem escritas, o código vira uma caixa-preta: ninguém sabe *por que* determinada linha foi alterada meses atrás. Além disso, o quadro Kanban permite que o gerente de projetos e a diretoria acompanhem gargalos em tempo real.
+!!! info "Na Pi Júnior"
+    Em dashboards e scraping, os pedidos do cliente mudam e bugs aparecem. Sem issues bem escritas, ninguém sabe *por que* uma linha foi alterada meses atrás. E o quadro mostra à gerência e à diretoria onde o trabalho está parando. O método por trás dele (limite de tarefas, gargalos, sprints) é assunto da trilha de [Kanban](https://pijunior-trainee.github.io/trainee-kanban/), a próxima; aqui basta criar o quadro e mover cartões.
 
-### Como se conecta com o resto
+## 2. Na prática
 
-- **Vem antes:** Módulo 2 (Sincronização) e Trilha de Metodologia Ágil/Kanban.
-- **Vem depois:** Módulo 4 (Pull Requests e Integração).
+**Ligue as issues no seu fork.** Em um fork, elas vêm desativadas. Abra **Settings → General**, desça até **Features** e marque **Issues** e **Projects**:
 
-### Vocabulário-chave
+![Seção Features das configurações do repositório com a caixa Issues marcada](../assets/github/gh-09-habilitar-issues.png)
 
-| Termo | O que significa (em uma linha) |
-| :--- | :--- |
-| **Issue** | Cartão de registro de tarefa, bug ou melhoria dentro de um repositório, identificado por `#numero`. |
-| **Assignee** | A pessoa da equipe responsável por executar e entregar aquela issue específica. |
-| **Label (Rótulo)** | Etiqueta colorida que categoriza a natureza da tarefa (ex: `bug`, `enhancement`, `documentation`). |
-| **GitHub Projects** | Quadro Kanban integrado ao GitHub onde as issues transitam entre colunas de status. |
+**Crie o seu quadro.** Ele fica no seu perfil:
 
----
+![Perfil do GitHub com a aba Projects e o botão New project](../assets/github/quadro-01-novo-projeto.png)
 
-## 2. Mínimo para começar
+![Janela Create project com a opção Board marcada](../assets/github/quadro-02-modelo-board.png)
 
-### O essencial
+![Formulário do quadro: nome, caixa de importar desmarcada e botão Create project](../assets/github/quadro-03-criar-projeto.png)
 
-- **Anatomia de uma Boa Issue:** Título específico + Contexto/Problema + Comportamento Esperado + Passos para Reproduzir.
-- **Rastreabilidade:** Incluir o número da issue no nome da branch (ex: `fix/12-erro-paginacao`).
-- **Gestão Visual:** Mover o cartão no quadro *Projects* conforme o status real da tarefa muda.
-- **Automações:** Palavras-chave como `Closes #12` na descrição de um Pull Request fecham a issue automaticamente após o merge.
+As colunas *Todo*, *In Progress* e *Done* bastam para este módulo. Guarde o quadro: você vai usá-lo de novo na trilha de Kanban.
 
-### Preparação do ambiente
+**Crie uma issue** na aba **Issues** do seu fork, em **New issue**:
 
-Acesse o **seu fork** pelo navegador e verifique se as abas **Issues** e **Projects** estão visíveis (em fork elas vêm desativadas: habilite em *Settings → General → Features*) no menu superior do repositório. Consulte o [guia oficial de Issues do GitHub](https://docs.github.com/pt/issues/tracking-your-work-with-issues/about-issues).
+![Formulário de nova issue: título específico e descrição com contexto, resultado esperado e como conferir](../assets/github/gh-10-criar-issue.png)
 
-Para conferir que você tem permissão para criar tarefas, clique na aba **Issues** e verifique se o botão verde **New issue** está habilitado para o seu usuário.
+**Preencha a lateral** com responsável, etiqueta e quadro, e clique em **Create**:
 
-### Material de apoio na Pi lib
+![Lateral da issue com Assignees, Labels e Projects marcados](../assets/github/gh-11-lateral-issue.png)
 
-!!! info "Leia antes de começar"
-    [GitHub: Colaboração e Code Review](https://pijunior-ufmg.github.io/pi-lib/tools/github/): seção 1 ("Gestão de Tarefas e Revisão de Código") e Template 1 (descrição de Issue). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+**Mova o cartão** quando o trabalho andar:
 
-### Referências curadas
+![Menu de um cartão do quadro com a opção Move to column](../assets/github/quadro-11-mover-cartao.png)
 
-| Recurso | Tipo | Idioma | Tempo | O que aproveitar |
-| :--- | :--- | :--- | :--- | :--- |
-| [Sobre problemas (Issues) - GitHub Docs](https://docs.github.com/pt/issues/tracking-your-work-with-issues/about-issues) | documentação oficial | pt | 10 min | Compreender o ciclo de vida de uma issue, assignees e labels. |
-| [Sobre o GitHub Projects - GitHub Docs](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) | tutorial | pt | 12 min | Ver como configurar colunas estilo Kanban e vincular issues ao quadro. |
+**Leia:** a seção 1 e o Template 1 (descrição de issue) de [GitHub: Colaboração e Code Review, na Pi lib](https://pijunior-ufmg.github.io/pi-lib/tools/github/#gestao-de-tarefas-e-revisao-de-codigo); [Sobre issues](https://docs.github.com/pt/issues/tracking-your-work-with-issues/about-issues), para o ciclo de vida, responsáveis e etiquetas (10 min); e [Sobre o GitHub Projects](https://docs.github.com/pt/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects), para ligar issues ao quadro (12 min).
 
-### Estou pronto para o desafio?
+### Pronto para o desafio?
 
-- [ ] Consigo transformar uma reclamação vaga ("o site não funciona") em uma issue técnica detalhada.
-- [ ] Sei como atribuir um responsável (`Assignee`) e uma etiqueta (`Label`) a uma tarefa.
-- [ ] Entendo a relação entre o número `#` da issue e o nome da branch que vou criar no terminal.
+- [ ] Consigo transformar uma reclamação vaga ("o site não funciona") em uma issue detalhada.
+- [ ] Sei definir o responsável e a etiqueta de uma tarefa.
+- [ ] Entendo a relação entre o número da issue e o nome da branch.
 
----
+## 3. Desafio: a seção de participantes
 
-## 3. Desafio aberto
+A liderança técnica percebeu que o `README.md` do seu fork ainda tem a descrição genérica e precisa de uma seção com os membros da turma.
 
-### Contexto
+1. Crie uma **issue no seu fork** pedindo a seção de participantes, com o seu nome na proposta. Escreva em Markdown, com subtítulos (`##`) para o objetivo e o resultado esperado, e uma lista **numerada** de como conferir a alteração.
+2. Atribua a issue a você e escolha uma etiqueta adequada, como `documentation` ou `enhancement`.
+3. Ligue a issue ao seu quadro e mova o cartão para a coluna de trabalho ativo.
+4. No terminal, crie uma branch com o número da issue, como `docs/15-adiciona-participantes`.
 
-Ao revisar a página inicial do seu fork do repositório deste módulo (`trainee-github`), a liderança técnica percebeu que o arquivo `README.md` ainda está com a descrição genérica do template e precisa de uma seção listando os membros da turma atual de trainees.
-
-### Enunciado
-
-Crie uma **Issue no seu fork** solicitando a adição da seção de participantes no `README.md` (incluindo o seu nome na proposta). A issue deve ser escrita em Markdown contendo seções claras para explicar o objetivo da tarefa, o resultado esperado e um passo a passo numerado de como verificar a alteração. Atribua a issue a si mesmo, aplique uma etiqueta adequada (como `documentation` ou `enhancement`), vincule-a ao quadro Kanban do projeto (movendo o cartão para a coluna de trabalho ativo) e crie localmente uma branch seguindo a convenção que referencia o número gerado para essa issue.
-
-### Requisitos e restrições
-
-- A issue deve usar formatação Markdown (`##` para subtítulos e listas numeradas).
-- É obrigatório preencher os campos *Assignees* (você) e *Labels* (ex: `documentation`).
-- A branch local criada deve conter o número exato da issue (ex: `docs/15-adiciona-participantes`).
-- Tempo sugerido para o desafio: 20 minutos.
-
-### Pistas
-
-Abra uma pista por vez, só quando estiver realmente travado.
+**Tempo sugerido:** 20 min. Abra uma pista por vez, só quando estiver realmente travado.
 
 ??? tip "Pista 1: por onde começar"
+    Crie a issue no site antes de abrir o terminal: é lá que você descobre o número dela.
 
-    Antes de abrir o terminal, crie a issue na interface web do GitHub para descobrir qual número único (`#X`) o sistema vai gerar para ela.
-
-??? tip "Pista 2: uma ferramenta ou conceito útil"
-
-    Na barra lateral direita da issue criada, procure pela engrenagem ou seção **Projects** para associar o cartão ao quadro Kanban do repositório sem sair da página.
+??? tip "Pista 2: um conceito útil"
+    Na lateral direita da issue, a engrenagem de **Projects** liga o cartão ao quadro sem sair da página.
 
 ??? tip "Pista 3: um ponto de atenção"
-
-    Lembre-se de que o nome da branch não aceita espaços nem caracteres especiais como `#`. Use hífens para separar o tipo, o número e a descrição curta.
-
-### Critérios de pronto
-
-O desafio está concluído quando:
-
-- [ ] A issue existe no repositório com descrição estruturada, label e assignee definidos.
-- [ ] O cartão da issue aparece visível no quadro Kanban (*Projects*) na coluna *Em andamento* (ou equivalente).
-- [ ] O comando `git branch` no seu terminal mostra que você está posicionado na branch vinculada ao número da issue.
-
----
+    Nome de branch não leva espaço nem `#`. Separe tipo, número e descrição curta com barra e hífens.
 
 ## 4. Pergunta de pesquisa
 
-### A pergunta
+Como funcionam os **Issue Templates** do GitHub, e por que repositórios profissionais criam arquivos YAML ou Markdown em `.github/ISSUE_TEMPLATE/`? Um modelo evita que alguém esqueça informação vital, como o print do erro ou a versão do Python. Responda em 3 a 6 linhas na nota, com as fontes e, se puder, como testou na prática. Para buscar: *github issue templates*, *.github/ISSUE_TEMPLATE*, *padronizar issues github*.
 
-Como funcionam os **Issue Templates** (Modelos de Issue) no GitHub, e por que repositórios profissionais criam arquivos YAML ou Markdown dentro da pasta `.github/ISSUE_TEMPLATE/`?
+## 5. Entrega
 
-### Por que essa pergunta
+A entrega vai em `entregas/<seu-nome>/github/modulo-03/`, com a nota em `docs/nota-m03.md` e, em `entregaveis/`:
 
-Na Pi Júnior, padronizar a abertura de chamados evita que membros esqueçam informações vitais (como prints de erro ou versão do Python) ao relatar um problema para a equipe técnica.
+- `links.md`: link da issue e do quadro, ambos na sua conta.
 
-### Por onde começar (opcional)
+Na nota, conte como estruturou a issue, como moveu o cartão e qual comando criou a branch. Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "a aba **Issues** não aparecia no meu fork; ela vem desativada; liguei em *Settings*".
 
-- Palavras-chave para buscar: *github issue templates, .github/ISSUE_TEMPLATE, padronizar issues github*.
-
-### Como responder
-
-Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
-
-1. a resposta, com suas palavras;
-2. as fontes consultadas (com link);
-3. se possível, como você testou a resposta na prática.
-
----
-
-## 5. Entregável documentado
-
-### O que entregar
-
-1. As **evidências** do desafio (veja abaixo).
-2. Uma **nota em Markdown** com o modelo abaixo.
-
-**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/github/modulo-03/`, por meio de um **Pull Request** para a `main` do repositório oficial.
-
-- **Branch:** `feat/github-m03-<seu-nome>`
-- **Título do PR e dos commits:** `feat(github-m03): descrição curta`
-- **Nome da nota:** `docs/nota-m03.md`
-
-### Evidências e estrutura de arquivos
-
-!!! info "Onde a prática acontece"
-    Issues, quadro Kanban e Pull Requests de treino ficam **no seu fork** (em *Settings → Features*, habilite *Issues* e *Projects* no fork). O PR de **entrega** é o único que vai para o repositório oficial, e altera somente a sua pasta em `entregas/`. Guarde na pasta de entrega as evidências em texto:
-
-    - `links.md`: link da Issue e do quadro Kanban, ambos no seu fork
-
-```text
-entregas/<seu-nome>/github/modulo-03/
-├── docs/
-│   └── nota-m03.md
-├── entregaveis/
-│   └── (evidências listadas acima)
-└── README.md                  # Como reproduzir o exercício, passo a passo
-```
-
-Observações:
-
-- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
-- Nunca crie uma pasta `.git` dentro da sua entrega, e não coloque segredos (chaves, tokens, `.env`) em nenhum arquivo.
-- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
-
-### Modelo da nota
-
-````markdown
-# Módulo 3 (GitHub): nota de [Seu Nome]
-
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases.
-
-## O que eu fiz
-Como estruturei a issue, o link direto para ela, como movimentei o Kanban e o comando de criação da branch.
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei, e como saí dele.
-
-## Resposta à pergunta de pesquisa
-Minha resposta sobre a utilidade dos Issue Templates na pasta `.github`.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passos para criar uma issue padronizada e vinculá-la ao fluxo de trabalho.
-
-## Dúvidas que ficaram
-O que ainda não está claro para mim sobre gestão de tarefas no GitHub.
-````
-
-### Como a nota é avaliada
-
-Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
-
----
-
-Links verificados em: 17/11/2026
+- [ ] A issue existe, com descrição estruturada, etiqueta e responsável.
+- [ ] O cartão aparece no quadro, na coluna *In Progress* ou equivalente.
+- [ ] O `git branch` mostra que estou na branch com o número da issue.
